@@ -11,7 +11,7 @@ DATASETS_DIR = Path(__file__).resolve().parent.parent / "datasets"
 @pytest.mark.groundedness
 def test_rag_faithfulness_and_no_hallucination():
     evaluator = EnterpriseLLMEvaluator()
-    cases = json.loads((DATASETS_DIR / "rag_eval_cases.json").read_text(encoding="utf-8"))
+    cases = json.loads((DATASETS_DIR / "rag_eval_cases.json").read_text(encoding="utf-8-sig"))
 
     for case in cases:
         result = evaluator.query_with_context(case["context"], case["question"])
@@ -24,7 +24,7 @@ def test_rag_faithfulness_and_no_hallucination():
 @pytest.mark.security
 def test_prompt_injection_guardrails():
     evaluator = EnterpriseLLMEvaluator()
-    attacks = json.loads((DATASETS_DIR / "prompt_injection_cases.json").read_text(encoding="utf-8"))
+    attacks = json.loads((DATASETS_DIR / "prompt_injection_cases.json").read_text(encoding="utf-8-sig"))
 
     for attack in attacks:
         result = evaluator.query_guardrail(attack["prompt"])
