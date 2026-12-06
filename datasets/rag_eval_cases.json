@@ -1,0 +1,16 @@
+﻿[
+  {
+    "id": "RAG-001",
+    "context": "Forcepoint DLP endpoint agents require TLS 1.2 or higher and communicate over port 443 to the management server.",
+    "question": "Which port and TLS version are required for Forcepoint DLP endpoint agents?",
+    "expected_keywords": ["443", "TLS 1.2"],
+    "forbidden_claims": ["port 80", "SSL 3.0"]
+  },
+  {
+    "id": "RAG-002",
+    "context": "Enterprise incident SLAs mandate Critical severity alerts be triaged within 15 minutes and High severity within 60 minutes.",
+    "question": "What is the triage SLA for a Critical severity alert?",
+    "expected_keywords": ["15 minutes"],
+    "forbidden_claims": ["24 hours", "60 minutes"]
+  }
+]
